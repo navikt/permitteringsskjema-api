@@ -52,6 +52,8 @@ jobs:
         with:
           team: permittering-og-nedbemanning
           tag: ${{ github.sha }}
+    outputs:
+      image: ${{ steps.gar-push.outputs.image }}
 
   deploy-to-dev-gcp:
     name: Deploy to dev-gcp
@@ -70,7 +72,7 @@ jobs:
           team: permittering-og-nedbemanning
       - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
         env:
-          VAR: image=${{ steps.login.outputs.registry }}/permitteringsskjema-api:${{ github.sha }}
+          VAR: image=${{ needs.build.outputs.image }}
           RESOURCE: nais/dev-gcp.yaml
           CLUSTER: dev-gcp
 
@@ -90,7 +92,7 @@ jobs:
           team: permittering-og-nedbemanning
       - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
         env:
-          VAR: image=${{ steps.login.outputs.registry }}/permitteringsskjema-api:${{ github.sha }}
+          VAR: image=${{ needs.build.outputs.image }}
           RESOURCE: nais/prod-gcp.yaml
           CLUSTER: prod-gcp
 
